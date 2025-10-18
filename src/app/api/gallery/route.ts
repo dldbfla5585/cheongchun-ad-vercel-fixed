@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { galleryKV } from '@/lib/kv'
+import { galleryDB } from '@/lib/database'
 
 // GET: 갤러리 데이터 조회
 export async function GET() {
   try {
-    const items = await galleryKV.getAll()
+    const items = galleryDB.getAll()
     return NextResponse.json({ success: true, data: items })
   } catch (error) {
     console.error('갤러리 데이터 조회 실패:', error)
@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
       }, { status: 400 })
     }
 
-    const newItem = await galleryKV.addItem({
+    const newItem = galleryDB.addItem({
       category: category || 'franchise',
       title,
       description,
@@ -54,7 +54,7 @@ export async function PUT(request: NextRequest) {
       }, { status: 400 })
     }
 
-    const updatedItem = await galleryKV.updateItem(id, updates)
+    const updatedItem = galleryDB.updateItem(id, updates)
     
     if (!updatedItem) {
       return NextResponse.json({ 
@@ -83,7 +83,7 @@ export async function DELETE(request: NextRequest) {
       }, { status: 400 })
     }
 
-    const success = await galleryKV.deleteItem(id)
+    const success = galleryDB.deleteItem(id)
     
     if (!success) {
       return NextResponse.json({ 

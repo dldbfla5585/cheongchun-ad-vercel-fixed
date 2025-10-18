@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { heroKV } from '@/lib/kv'
+import { heroDB } from '@/lib/database'
 
 // GET: 히어로 이미지 조회
 export async function GET() {
   try {
-    const images = await heroKV.getImages()
+    const images = heroDB.getImages()
     return NextResponse.json({ success: true, data: images })
   } catch (error) {
     console.error('히어로 이미지 조회 실패:', error)
@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
       }, { status: 400 })
     }
 
-    await heroKV.saveImages(images)
+    heroDB.saveImages(images)
     return NextResponse.json({ success: true, data: images })
   } catch (error) {
     console.error('히어로 이미지 저장 실패:', error)
